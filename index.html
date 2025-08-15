@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harsh Project — Health Calculator</title>
+  <meta name="description" content="Beautiful, mobile‑friendly health score calculator with routines, food & exercise guidance. Educational, not medical advice." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <img src="assets/logo.svg" class="logo" alt="" aria-hidden="true">
+        <div class="titles">
+          <h1>Harsh Project</h1>
+          <p class="tag">Personal Health Calculator</p>
+        </div>
+      </div>
+
+      <nav class="actions">
+        <button id="demoBtn" class="btn ghost">Demo</button>
+        <button id="printBtn" class="btn primary">Print / PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <!-- LEFT: FORM -->
+      <form id="healthForm" class="card glass" autocomplete="off">
+        <h2 class="card-title">1) Tell us about you</h2>
+        <p class="muted">This tool is for education only. It doesn't diagnose or treat. Please consult a clinician for medical advice.</p>
+
+        <details open class="section">
+          <summary><span>Personal</span></summary>
+          <div class="row">
+            <label>Full name (optional)
+              <input id="name" placeholder="e.g., Harsh Patel" />
+            </label>
+            <label>Sex
+              <select id="sex">
+                <option value="unspecified">Prefer not to say</option>
+                <option>Female</option>
+                <option>Male</option>
+                <option>Non-binary</option>
+              </select>
+            </label>
+          </div>
+          <div class="row row3">
+            <label>Age (years)
+              <input id="age" type="number" min="1" max="120" required placeholder="26" />
+            </label>
+            <label>Height (cm)
+              <input id="height" type="number" min="90" max="250" required placeholder="173" />
+            </label>
+            <label>Weight (kg)
+              <input id="weight" type="number" min="20" max="250" required placeholder="76" />
+            </label>
+          </div>
+        </details>
+
+        <details class="section">
+          <summary><span>Vitals & Lifestyle</span></summary>
+          <div class="row row3">
+            <label>BP Systolic (mmHg)
+              <input id="sys" type="number" min="70" max="240" placeholder="122" />
+            </label>
+            <label>BP Diastolic (mmHg)
+              <input id="dia" type="number" min="40" max="140" placeholder="80" />
+            </label>
+            <label>Resting HR (bpm)
+              <input id="rhr" type="number" min="30" max="140" placeholder="70" />
+            </label>
+          </div>
+
+          <div class="row row3">
+            <label>Sleep (hours / night)
+              <input id="sleep" type="number" min="3" max="12" placeholder="7.5" />
+            </label>
+            <label>Weekly Activity
+              <select id="activity">
+                <option value="sedentary">Sedentary (0–60 min)</option>
+                <option value="light">Light (60–150 min)</option>
+                <option value="moderate">Moderate (150–300 min)</option>
+                <option value="vigorous">Vigorous (300+ min)</option>
+              </select>
+            </label>
+            <label>Diet Quality
+              <select id="diet">
+                <option value="poor">Needs work</option>
+                <option value="ok">Okay</option>
+                <option value="good">Good</option>
+                <option value="great">Great</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="row row3">
+            <label>Smoking
+              <select id="smoke">
+                <option value="no">Non‑smoker</option>
+                <option value="former">Former smoker</option>
+                <option value="yes">Current smoker</option>
+              </select>
+            </label>
+            <label>Alcohol (drinks/week)
+              <input id="alcohol" type="number" min="0" max="60" placeholder="2" />
+            </label>
+            <label>Water (glasses/day)
+              <input id="water" type="number" min="0" max="30" placeholder="8" />
+            </label>
+          </div>
+        </details>
+
+        <details class="section">
+          <summary><span>Health History</span></summary>
+          <div class="chips" id="conditionsChips"></div>
+          <input id="conditionsOther" class="inline" placeholder="Other conditions (comma-separated)">
+          <label>Allergies (comma-separated)
+            <input id="allergy" placeholder="e.g., peanuts, lactose" />
+          </label>
+        </details>
+
+        <div class="form-actions sticky-footer">
+          <button type="button" id="calcBtn" class="btn xl primary">Calculate Health Score</button>
+          <button type="reset" id="resetBtn" class="btn xl ghost">Reset</button>
+        </div>
+      </form>
+
+      <!-- RIGHT: RESULTS -->
+      <section id="results" class="card glass lift" aria-live="polite">
+        <h2 class="card-title">2) Your results</h2>
+
+        <div class="score-row">
+          <div class="gauge" role="img" aria-label="Health score gauge">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="var(--good)"/>
+                  <stop offset="100%" stop-color="var(--accent)"/>
+                </linearGradient>
+              </defs>
+              <circle cx="60" cy="60" r="52" class="track"></circle>
+              <circle cx="60" cy="60" r="52" class="progress" stroke="url(#g)" stroke-dasharray="326.72" stroke-dashoffset="326.72"></circle>
+            </svg>
+            <div class="gauge-center">
+              <div id="scoreNum" class="score">0%</div>
+              <div id="scoreRemark" class="remark ok">Let’s begin</div>
+            </div>
+          </div>
+
+          <div class="lines">
+            <div class="line" id="bmiLine">BMI: —</div>
+            <div class="line" id="vitalLine">Vitals: —</div>
+            <div class="chips small" id="quickBadges"></div>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="result-block">
+          <h3>Top opportunities</h3>
+          <ul id="improveList" class="list"></ul>
+        </div>
+
+        <div class="result-block">
+          <h3>Weekly routine</h3>
+          <div id="routine" class="routine-grid"></div>
+          <div class="muted tip">Tip: Today’s card is highlighted.</div>
+        </div>
+
+        <div class="result-block">
+          <h3>Exercise plan</h3>
+          <ul id="exerciseList" class="list"></ul>
+        </div>
+
+        <div class="result-block">
+          <h3>Food & nutrition</h3>
+          <ul id="foodList" class="list"></ul>
+        </div>
+
+        <div class="note">
+          <b>Privacy:</b> All data stays in your browser. <b>Disclaimer:</b> Educational only — not medical advice.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2025 <b>Harshvardhan</b></span>
+      <a href="#" id="copyBtn" class="link">Copy summary</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
